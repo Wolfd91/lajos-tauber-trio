@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lajos Tauber Trio — Logo-concepten (wordmerk)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,900&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#100e0b; --ink-2:#17140f; --paper:#eae0cf; --paper-dim:#9b917c;
+    --ember:#cf8a3c; --line:rgba(234,224,207,.13);
+    --serif:'Fraunces',Georgia,serif; --mono:'Spline Sans Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:var(--mono); color:var(--paper); background:
+      radial-gradient(120% 70% at 50% -10%, rgba(207,138,60,.10), transparent 55%), var(--ink);
+    padding:4rem 1.5rem 6rem; line-height:1.6;
+  }
+  .wrap{max-width:1100px;margin:0 auto;}
+  .eyebrow{color:var(--ember);letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;margin-bottom:1rem;}
+  h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.02em;line-height:1;}
+  .intro{color:var(--paper-dim);max-width:62ch;margin-top:1rem;}
+  h2{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin:3.5rem 0 1.2rem;color:var(--paper);}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:2rem;}
+  @media(max-width:760px){.grid{grid-template-columns:1fr;}}
+  .card{
+    background:var(--ink-2);border:1px solid var(--line);border-radius:6px;
+    padding:2.6rem 2rem 1.8rem;display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .stage{min-height:200px;display:flex;align-items:center;justify-content:center;width:100%;}
+  .num{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-top:1.4rem;}
+  .name{font-family:var(--serif);font-weight:600;font-size:1.5rem;color:var(--paper);margin-top:.2rem;}
+  .desc{color:var(--paper-dim);font-size:.85rem;margin-top:.6rem;max-width:36ch;}
+
+  .ink-text{color:var(--paper);}        /* currentColor op donker */
+  .light-row{display:flex;flex-wrap:wrap;gap:1.4rem;}
+  .swatch{
+    flex:1;min-width:260px;background:#e9e2d3;border-radius:6px;padding:2rem;
+    display:flex;align-items:center;justify-content:center;min-height:160px;color:#14110d;
+  }
+  footer{margin-top:4rem;color:var(--paper-dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1.6rem;}
+  footer b{color:var(--ember);font-weight:500;}
+  svg{display:block;}
+</style>
+</head>
+<body>
+
+<!-- ============ MASTER SYMBOLEN ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+  <!-- 1 · HORIZONTAAL WORDMERK (met vinyl-icoon) -->
+  <symbol id="logo-word" viewBox="0 0 820 220">
+    <circle cx="98" cy="110" r="60" fill="#14110d" stroke="#cf8a3c" stroke-width="1.5"/>
+    <circle cx="98" cy="110" r="48" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.3"/>
+    <circle cx="98" cy="110" r="37" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.3"/>
+    <circle cx="98" cy="110" r="20" fill="#cf8a3c"/>
+    <circle cx="98" cy="110" r="3.5" fill="#14110d"/>
+    <text x="192" y="100" fill="currentColor" font-family="Fraunces,serif" font-weight="900" font-size="60" letter-spacing="-1">LAJOS TAUBER</text>
+    <text x="192" y="172" fill="#cf8a3c" font-family="Fraunces,serif" font-weight="900" font-style="italic" font-size="58">Trio</text>
+    <text x="322" y="170" fill="currentColor" opacity="0.55" font-family="'Spline Sans Mono',monospace" font-size="15" letter-spacing="3">· BELGISCHE BLUES</text>
+  </symbol>
+
+  <!-- 2 · GESTAPELD / GECENTREERD (voor hero & poster) -->
+  <symbol id="logo-stack" viewBox="0 0 560 380">
+    <text x="280" y="60" text-anchor="middle" fill="#cf8a3c" font-family="'Spline Sans Mono',monospace" font-size="15" letter-spacing="9">✦ BELGISCHE BLUES ✦</text>
+    <text x="280" y="156" text-anchor="middle" fill="currentColor" font-family="Fraunces,serif" font-weight="900" font-size="66" letter-spacing="-1">Lajos Tauber</text>
+    <text x="280" y="262" text-anchor="middle" fill="#cf8a3c" font-family="Fraunces,serif" font-weight="900" font-style="italic" font-size="104">Trio</text>
+    <line x1="170" y1="300" x2="390" y2="300" stroke="#cf8a3c" stroke-width="1" opacity="0.5"/>
+    <text x="280" y="332" text-anchor="middle" fill="currentColor" opacity="0.5" font-family="'Spline Sans Mono',monospace" font-size="14" letter-spacing="6">RAUWE &amp; SOULVOLLE BLUES</text>
+  </symbol>
+
+  <!-- 3 · PLAATZEGEL met volledige naam (vinyl in het midden, geen letters) -->
+  <symbol id="logo-seal" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="192" fill="none" stroke="#cf8a3c" stroke-width="2.5"/>
+    <circle cx="200" cy="200" r="183" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.55"/>
+    <defs>
+      <path id="sealTop" d="M 28,200 A 172,172 0 0 1 372,200"/>
+      <path id="sealBot" d="M 372,200 A 172,172 0 0 1 28,200"/>
+    </defs>
+    <text fill="#cf8a3c" font-family="'Spline Sans Mono',monospace" font-size="25" letter-spacing="6">
+      <textPath href="#sealTop" startOffset="50%" text-anchor="middle">LAJOS TAUBER TRIO</textPath>
+    </text>
+    <text fill="#cf8a3c" font-family="'Spline Sans Mono',monospace" font-size="18" letter-spacing="9">
+      <textPath href="#sealBot" startOffset="50%" text-anchor="middle">BLUES · BELGIË</textPath>
+    </text>
+    <text x="33" y="201" fill="#cf8a3c" font-size="19" text-anchor="middle" dominant-baseline="central">✦</text>
+    <text x="367" y="201" fill="#cf8a3c" font-size="19" text-anchor="middle" dominant-baseline="central">✦</text>
+    <circle cx="200" cy="200" r="104" fill="#14110d" stroke="#cf8a3c" stroke-width="1"/>
+    <circle cx="200" cy="200" r="92" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.22"/>
+    <circle cx="200" cy="200" r="80" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.22"/>
+    <circle cx="200" cy="200" r="66" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.22"/>
+    <circle cx="200" cy="200" r="40" fill="#cf8a3c"/>
+    <text x="200" y="201" fill="#14110d" font-size="26" text-anchor="middle" dominant-baseline="central">✦</text>
+    <circle cx="200" cy="200" r="5" fill="#14110d"/>
+  </symbol>
+
+  <!-- 4 · COMPACTE REGEL (voor de navigatiebalk) -->
+  <symbol id="logo-line" viewBox="0 0 720 96">
+    <circle cx="36" cy="48" r="24" fill="#14110d" stroke="#cf8a3c" stroke-width="1.3"/>
+    <circle cx="36" cy="48" r="15" fill="none" stroke="#cf8a3c" stroke-width="1" opacity="0.3"/>
+    <circle cx="36" cy="48" r="8" fill="#cf8a3c"/>
+    <circle cx="36" cy="48" r="1.6" fill="#14110d"/>
+    <text x="80" y="62" fill="currentColor" font-family="Fraunces,serif" font-weight="900" font-size="44" letter-spacing="-1">LAJOS TAUBER</text>
+    <text x="452" y="62" fill="#cf8a3c" font-family="Fraunces,serif" font-weight="900" font-style="italic" font-size="44">Trio</text>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <p class="eyebrow">Lajos Tauber Trio</p>
+  <h1>Logo-concepten — wordmerk</h1>
+  <p class="intro">Geen los monogram meer: alle vier de richtingen draaien om de <strong>volledige naam</strong>, in de smoky vintage-bluessfeer (whisky-amber, Fraunces-serif, vinyl-motief). Zeg welk nummer je het mooist vindt — die werk ik netjes uit.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="stage"><svg class="ink-text" width="420" height="113"><use href="#logo-word"/></svg></div>
+      <div class="num">Concept 1</div>
+      <div class="name">Horizontaal wordmerk</div>
+      <p class="desc">Naam met vinyl-icoon op één lijn-blok. Past in de navigatiebalk, e-mailhandtekening en briefhoofd.</p>
+    </div>
+
+    <div class="card">
+      <div class="stage"><svg class="ink-text" width="300" height="204"><use href="#logo-stack"/></svg></div>
+      <div class="num">Concept 2</div>
+      <div class="name">Gecentreerd / gestapeld</div>
+      <p class="desc">Statig en symmetrisch, met "Trio" als grote eyecatcher. Ideaal voor de hero van de site en posters.</p>
+    </div>
+
+    <div class="card">
+      <div class="stage"><svg width="200" height="200"><use href="#logo-seal"/></svg></div>
+      <div class="num">Concept 3</div>
+      <div class="name">Plaatzegel</div>
+      <p class="desc">Rond embleem als vintage platenlabel — de naam gebogen rond een vinylplaat (zonder initialen). Sterk als stempel en groot beeldmerk.</p>
+    </div>
+
+    <div class="card">
+      <div class="stage"><svg class="ink-text" width="420" height="56"><use href="#logo-line"/></svg></div>
+      <div class="num">Concept 4</div>
+      <div class="name">Compacte regel</div>
+      <p class="desc">Minimalistische één-regel-versie met klein vinyl-stip. Precies wat er nu in de navigatiebalk van de site kan.</p>
+    </div>
+  </div>
+
+  <h2>Op een lichte achtergrond</h2>
+  <div class="light-row">
+    <div class="swatch"><svg width="320" height="86"><use href="#logo-word"/></svg></div>
+    <div class="swatch"><svg width="220" height="150"><use href="#logo-stack"/></svg></div>
+    <div class="swatch"><svg width="150" height="150"><use href="#logo-seal"/></svg></div>
+  </div>
+
+  <footer>
+    Zeg welk concept (1–4) je favoriet is — of een combinatie (bijv. de plaatzegel als beeldmerk + het wordmerk in de balk). Dan lever ik 'm als nette <b>SVG + transparante PNG + favicon</b>, en pas eventueel kleur of tekst aan. <br/>
+    <b>Nog niet op de site geplaatst</b> — dit is enkel een previewpagina.
+  </footer>
+</div>
+
+</body>
+</html>
