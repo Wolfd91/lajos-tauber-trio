@@ -316,6 +316,10 @@ header.nav.scrolled{
 .gig .venue{ font-family:var(--serif); font-weight:600; font-size:1.2rem; color:var(--ink); }
 .gig .place{ font-family:var(--mono); font-size:.78rem; letter-spacing:.08em; color:var(--dim); margin-top:.2rem; }
 .gig .ticket{ font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); }
+.gig[hidden]{ display:none; }
+.gig.gig-empty{ display:block; font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--ink-soft); }
+.gig.gig-empty[hidden]{ display:none; }
+.gig-empty a{ color:var(--rust); text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:560px){
   .gig{ grid-template-columns:auto 1fr; }
   .gig .ticket{ grid-column:2; }
@@ -517,10 +521,15 @@ footer b{ color:var(--rust); font-weight:500; }
     <p class="eyebrow reveal" data-i18n="gigs.eyebrow">On the road — Live</p>
     <h2 class="section-title reveal" style="margin-bottom:2.4rem" data-i18n="gigs.title">Gigs</h2>
     <ul class="gigs reveal">
-      <li class="gig">
+      <!-- Nieuw optreden: kopieer een <li class="gig">-blok en zet data-date op de datum (JJJJ-MM-DD).
+           Voorbije optredens verdwijnen automatisch; zijn er geen meer, dan verschijnt de melding hieronder. -->
+      <li class="gig" data-date="2026-11-21">
         <span class="date">21.11</span>
         <div><div class="venue">Tracks&Tr@vellers</div><div class="place">Knokke · 20:00</div></div>
         <span class="ticket" data-i18n="gigs.free">Free entry</span>
+      </li>
+      <li class="gig gig-empty" hidden>
+        <p data-i18n="gigs.none">New dates coming soon. Want to book us? <a href="#contact">Get in touch</a>.</p>
       </li>
     </ul>
   </div>
@@ -559,6 +568,15 @@ footer b{ color:var(--rust); font-weight:500; }
   // Mobiel menu sluiten na klik
   document.querySelectorAll('#navmenu a').forEach(a =>
     a.addEventListener('click', () => document.getElementById('navmenu').classList.remove('open')));
+
+  // Agenda: voorbije optredens verbergen (zichtbaar t/m de dag zelf)
+  const today = new Date(); today.setHours(0,0,0,0);
+  let upcoming = 0;
+  document.querySelectorAll('.gig[data-date]').forEach(g => {
+    const past = new Date(g.dataset.date + 'T00:00:00') < today;
+    g.hidden = past; if (!past) upcoming++;
+  });
+  document.querySelector('.gig-empty').hidden = upcoming > 0;
 
   // Scroll-reveal
   const els = document.querySelectorAll('.reveal');
@@ -609,6 +627,7 @@ footer b{ color:var(--rust); font-weight:500; }
     "gigs.eyebrow": "Tournee — Live",
     "gigs.title": "Agenda",
     "gigs.free": "Gratis entree",
+    "gigs.none": "Nieuwe data volgen binnenkort. Zin om ons te boeken? <a href=\"#contact\">Neem contact op</a>.",
     "contact.eyebrow": "Boekingen",
     "contact.title": "Laten we spelen.",
     "contact.text": "Interesse om ons te boeken? Stuur een bericht, we komen graag langs."
@@ -645,6 +664,7 @@ footer b{ color:var(--rust); font-weight:500; }
     "gigs.eyebrow": "En tournée — Live",
     "gigs.title": "Concerts",
     "gigs.free": "Entrée gratuite",
+    "gigs.none": "Nouvelles dates bientôt. Envie de nous faire jouer&nbsp;? <a href=\"#contact\">Contactez-nous</a>.",
     "contact.eyebrow": "Réservations",
     "contact.title": "On joue&nbsp;?",
     "contact.text": "Envie de nous faire jouer&nbsp;? Envoyez-nous un message, on viendra avec plaisir."
