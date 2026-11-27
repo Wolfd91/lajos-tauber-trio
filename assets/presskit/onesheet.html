@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, nofollow">
+<title>Lajos Tauber Trio — Press kit</title>
+<!-- Bron van de one-sheet PDF. Opnieuw maken: Chrome headless --print-to-pdf (zie memory/notities). -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,400&family=Hanken+Grotesk:wght@400;600&family=Spline+Sans+Mono:wght@400;500&display=block" rel="stylesheet" />
+<style>
+  @page{ size:A4; margin:0; }
+  :root{ --paper:#ece1c8; --ink:#211a10; --ink-soft:#4b3f2c; --dim:#837451; --rust:#a53c1f; --line:rgba(33,26,16,.26); }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--paper); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{ font-family:'Hanken Grotesk',sans-serif; color:var(--ink); font-size:9.6pt; line-height:1.55; }
+  .page{ width:210mm; height:297mm; padding:13mm 14mm 11mm; position:relative; overflow:hidden;
+         page-break-after:always; break-after:page; display:flex; flex-direction:column; }
+  .page:last-child{ page-break-after:auto; break-after:auto; }
+  .frame{ position:absolute; inset:6mm; border:1px solid var(--line); box-shadow:inset 0 0 0 1.2mm var(--paper), inset 0 0 0 calc(1.2mm + 1px) var(--line); pointer-events:none; }
+  header{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--ink); padding-bottom:3mm; }
+  .brand{ font-family:'Anton',sans-serif; text-transform:uppercase; font-size:34pt; line-height:.9; letter-spacing:.01em; }
+  .brand b{ font-weight:400; color:var(--rust); }
+  .kicker{ font-family:'Spline Sans Mono',monospace; font-size:7.5pt; letter-spacing:.22em; text-transform:uppercase; color:var(--rust); text-align:right; line-height:1.6; }
+  .photo{ margin-top:5mm; height:98mm; overflow:hidden; border:1px solid var(--ink); }
+  .photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; display:block; }
+  .cols{ display:grid; grid-template-columns:1.35fr 1fr; gap:9mm; margin-top:7mm; flex:1; }
+  h2{ font-family:'Spline Sans Mono',monospace; font-weight:500; font-size:7.5pt; letter-spacing:.22em; text-transform:uppercase; color:var(--rust); margin-bottom:2.2mm; }
+  h2::before{ content:"✦ "; }
+  .bio p{ margin-bottom:3mm; font-size:10.2pt; line-height:1.6; }
+  .bio p:first-of-type{ font-family:'Fraunces',serif; font-weight:600; font-size:13pt; line-height:1.35; }
+  .block{ margin-bottom:5.5mm; }
+  .lineup li, .list li{ list-style:none; display:flex; justify-content:space-between; gap:3mm; border-bottom:1px solid var(--line); padding:1.3mm 0; }
+  .lineup li b{ font-family:'Fraunces',serif; font-weight:600; font-size:10.5pt; }
+  .lineup li span, .list li span{ color:var(--ink-soft); font-size:8.6pt; text-align:right; }
+  .list li a{ color:var(--ink); text-decoration:none; }
+  .contact{ border:1px solid var(--ink); padding:3.5mm 4mm; }
+  .contact .big{ font-family:'Anton',sans-serif; font-size:14pt; letter-spacing:.02em; color:var(--rust); }
+  .contact a{ color:inherit; text-decoration:none; }
+  .contact .web{ white-space:nowrap; font-size:8.4pt; }
+  .members{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-top:5mm; }
+  .members figure{ aspect-ratio:3/4; overflow:hidden; border:1px solid var(--ink); position:relative; }
+  .members img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .members figcaption{ position:absolute; left:0; right:0; bottom:0; padding:1mm 1.5mm; background:rgba(33,26,16,.78);
+    color:var(--paper); font-family:'Spline Sans Mono',monospace; font-size:6.4pt; letter-spacing:.1em; text-transform:uppercase; }
+  footer{ margin-top:auto; padding-top:3mm; border-top:1px solid var(--ink); display:flex; justify-content:space-between;
+          font-family:'Spline Sans Mono',monospace; font-size:6.8pt; letter-spacing:.08em; color:var(--ink-soft); }
+</style>
+</head>
+<body>
+<div id="pages"></div>
+<script>
+const SITE = 'https://wolfd91.github.io/lajos-tauber-trio/';
+const EMAIL = 'info@lajostaubertrio.be';
+const VIDEOS = [
+  ['When I Get Mine','Josh Smith','34ECS7P5aDo'],
+  ['Catfish Blues','Gary Clark Jr.','UzXrr7F9tF4'],
+  ['Run Chicken Run','Link Wray','ugxlP64Ksm0'],
+  ["Keep On Lovin' Me Baby",'The Paladins','oR9c-zrxbro'],
+];
+const STAGES = ['BluesBell','Dust! My Blues — Breskens','Tracks&amp;Tr@vellers — Knokke'];
+const L = {
+  en:{ kicker:'Press kit<br>Blues from Belgium', bioH:'Bio', bio:[
+        'The Lajos Tauber Trio plays blues in the classic trio format: guitar, bass and drums, nothing more.',
+        'The band draws its inspiration from the Chicago blues of Muddy Waters and the Texas blues of Stevie Ray Vaughan, and is just as happy playing modern names like Gary Clark Jr. and Josh Smith.',
+        'Guitarist and singer Lajos Tauber fronts the band, with Wolf d’Anvers on bass and Louis Feys on drums. The trio feels most at home on a stage.'],
+       lineupH:'Line-up', m:['Guitar &amp; vocals','Bass &amp; backing vocals','Drums'],
+       stagesH:'On stage at, among others', videosH:'Watch live', bookH:'Bookings', web:'Website',
+       foot:'Photos &amp; press kit: ' },
+  nl:{ kicker:'Perskit<br>Blues uit België', bioH:'Bio', bio:[
+        'Het Lajos Tauber Trio speelt blues in de klassieke trio-bezetting: gitaar, bas en drums, en niets meer.',
+        'De band haalt zijn inspiratie bij de Chicago-blues van Muddy Waters en de Texas-blues van Stevie Ray Vaughan, en speelt net zo graag hedendaagse namen als Gary Clark Jr. en Josh Smith.',
+        'Gitarist en zanger Lajos Tauber staat vooraan, met Wolf d’Anvers op bas en Louis Feys op drums. Op een podium voelt het trio zich het best thuis.'],
+       lineupH:'Bezetting', m:['Gitaar &amp; zang','Basgitaar &amp; backings','Drums'],
+       stagesH:'Speelde onder meer op', videosH:'Live bekijken', bookH:'Boekingen', web:'Website',
+       foot:'Foto’s &amp; perskit: ' },
+  fr:{ kicker:'Dossier de presse<br>Blues de Belgique', bioH:'Bio', bio:[
+        'Le Lajos Tauber Trio joue le blues dans la formule classique du trio : guitare, basse et batterie, rien de plus.',
+        'Le groupe puise son inspiration dans le blues de Chicago de Muddy Waters et le blues texan de Stevie Ray Vaughan, et joue tout aussi volontiers des artistes actuels comme Gary Clark Jr. et Josh Smith.',
+        'Le guitariste et chanteur Lajos Tauber mène le groupe, avec Wolf d’Anvers à la basse et Louis Feys à la batterie. C’est sur scène que le trio se sent le plus chez lui.'],
+       lineupH:'Formation', m:['Guitare &amp; chant','Basse &amp; chœurs','Batterie'],
+       stagesH:'Sur scène entre autres à', videosH:'Voir en live', bookH:'Réservations', web:'Site web',
+       foot:'Photos &amp; dossier de presse : ' },
+};
+const names = ['Lajos Tauber','Wolf d’Anvers','Louis Feys'];
+const MEMBERS = [['05-lajos-tauber-portrait.jpg','50% 30%'],['06-wolf-danvers.jpg','45% 40%'],['08-louis-feys.jpg','40% 35%']];
+document.getElementById('pages').innerHTML = ['en','nl','fr'].map(lang => { const t = L[lang]; return `
+<section class="page" lang="${lang}">
+  <div class="frame"></div>
+  <header><div class="brand">Lajos Tauber <b>Trio</b></div><div class="kicker">${t.kicker}</div></header>
+  <div class="photo"><img src="photos/01-band-dust-my-blues.jpg" alt=""></div>
+  <div class="cols">
+    <div class="bio"><h2>${t.bioH}</h2>${t.bio.map(p => `<p>${p}</p>`).join('')}
+      <div class="members">${MEMBERS.map((m,i) => `<figure><img src="photos/${m[0]}" alt="" style="object-position:${m[1]}"><figcaption>${names[i]}</figcaption></figure>`).join('')}</div>
+    </div>
+    <div>
+      <div class="block"><h2>${t.lineupH}</h2><ul class="lineup">${names.map((n,i) => `<li><b>${n}</b><span>${t.m[i]}</span></li>`).join('')}</ul></div>
+      <div class="block"><h2>${t.stagesH}</h2><ul class="list">${STAGES.map(s => `<li>${s}</li>`).join('')}</ul></div>
+      <div class="block"><h2>${t.videosH}</h2><ul class="list">${VIDEOS.map(v => `<li><a href="https://www.youtube.com/watch?v=${v[2]}">${v[0]}</a><span>${v[1]}</span></li>`).join('')}</ul></div>
+      <div class="contact"><h2>${t.bookH}</h2><div class="big"><a href="mailto:${EMAIL}">${EMAIL}</a></div>
+        <div class="web">${t.web}: <a href="${SITE}">${SITE.replace('https://','')}</a></div></div>
+    </div>
+  </div>
+  <footer><span>Lajos Tauber Trio</span><span>${t.foot}${SITE.replace('https://','')}</span></footer>
+</section>`; }).join('');
+</script>
+</body>
+</html>
