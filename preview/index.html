@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lajos Tauber Trio — Blues uit België</title>
+<meta name="description" content="Lajos Tauber Trio — rauwe, soulvolle blues uit België. Live voor jouw café, festival of evenement." />
+
+<!-- Lettertypes: Anton (poster-condensed caps), Fraunces (sierlijke vintage serif),
+     Hanken Grotesk (leestekst), Spline Sans Mono (handbill-labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* =====================================================================
+   THEMA — vintage blues-affiche: verouderd cream papier, inkt-zwart,
+   roest-rood + gedempt petrol-blauw. Letterpress & oud drukwerk.
+   ===================================================================== */
+:root{
+  --paper:     #ece1c8;   /* verouderd cream papier            */
+  --paper-2:   #e3d5b6;   /* iets dieper papiervlak            */
+  --panel:     #221b12;   /* inkt-donker vlak (marquee/embeds) */
+  --ink:       #211a10;   /* warme inkt bijna-zwart            */
+  --ink-soft:  #4b3f2c;   /* gedempte bruine inkt              */
+  --dim:       #837451;   /* vervaagde tekst                   */
+  --rust:      #a53c1f;   /* roest / oxblood accent            */
+  --rust-deep: #7c2a12;
+  --blue:      #2f5157;   /* gedempt petrol-blauw (de "blues") */
+  --gold:      #ab7a29;
+  --line:      rgba(33,26,16,0.26);
+  --line-soft: rgba(33,26,16,0.14);
+  --max:       1180px;
+  --display: 'Anton', 'Arial Narrow', sans-serif;
+  --serif:   'Fraunces', Georgia, serif;
+  --sans:    'Hanken Grotesk', system-ui, sans-serif;
+  --mono:    'Spline Sans Mono', ui-monospace, monospace;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--sans);
+  font-weight:400;
+  color:var(--ink);
+  line-height:1.72;
+  background:
+    radial-gradient(115% 70% at 50% -6%, rgba(165,60,31,0.07), transparent 55%),
+    radial-gradient(90% 60% at 88% 106%, rgba(47,81,87,0.08), transparent 60%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Papierkorrel — vergrijst/verouderd het papier (multiply) */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:9999; pointer-events:none;
+  opacity:.10; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Warme vignet-randen (oud papier verkleurt aan de rand) */
+body::before{
+  content:""; position:fixed; inset:0; z-index:1; pointer-events:none;
+  box-shadow:inset 0 0 200px 30px rgba(70,45,20,0.20);
+}
+
+a{ color:inherit; text-decoration:none; }
+section{ position:relative; z-index:2; padding:6.5rem 1.6rem; }
+.wrap{ max-width:var(--max); margin:0 auto; }
+
+::selection{ background:var(--rust); color:var(--paper); }
+
+/* ---- Handbill-label (mono, letterpress caps) ---- */
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.72rem; letter-spacing:.24em; text-transform:uppercase;
+  color:var(--rust); display:inline-flex; align-items:center; gap:.65rem;
+  margin-bottom:1.5rem;
+}
+.eyebrow::before{ content:"✦"; color:var(--rust); font-size:.7rem; }
+
+h1,h2,h3{ line-height:1.02; }
+.section-title{
+  font-family:var(--serif); font-weight:900; letter-spacing:-.012em;
+  font-size:clamp(2.5rem,6.2vw,4.7rem); margin-bottom:.6rem; color:var(--ink);
+}
+
+/* ---- Sier-scheidingsregel met centraal ruitje ---- */
+.rule{
+  display:flex; align-items:center; justify-content:center; gap:1rem;
+  color:var(--line); margin:0 auto;
+}
+.rule::before,.rule::after{ content:""; height:0; flex:1; border-top:1px solid var(--line); }
+.rule span{ font-family:var(--serif); color:var(--rust); font-size:.9rem; }
+
+/* =====================================================================
+   NAVIGATIE
+   ===================================================================== */
+header.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center;
+  padding:1.25rem clamp(1.2rem,4vw,2.6rem);
+  transition:background .4s ease, padding .4s ease, border-color .4s ease, box-shadow .4s ease;
+  border-bottom:1px solid transparent;
+}
+header.nav.scrolled{
+  background:rgba(236,225,200,.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 8px 30px -20px rgba(33,26,16,.6);
+  padding-top:.85rem; padding-bottom:.85rem;
+}
+.nav-menu{ flex:1; display:flex; align-items:center; justify-content:space-between; }
+.nav-links{ display:flex; align-items:center; gap:2.1rem; list-style:none; }
+.brand{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  font-family:var(--display); font-size:1.4rem; letter-spacing:.02em;
+  text-transform:uppercase; color:var(--ink); line-height:1; text-align:center; white-space:nowrap;
+}
+.brand b{ color:var(--rust); font-weight:400; }
+.nav-links a{
+  font-family:var(--mono); font-size:.73rem; line-height:1; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-soft); transition:color .2s; position:relative;
+}
+.nav-links a:hover{ color:var(--rust); }
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:var(--rust); transition:width .25s;
+}
+.nav-links a:hover::after{ width:100%; }
+.menu-toggle{ display:none; background:none; border:0; color:var(--ink); font-size:1.5rem; cursor:pointer; z-index:101; }
+@media(max-width:820px){
+  header.nav{ justify-content:space-between; }
+  .brand{ position:static; transform:none; font-size:1.2rem; }
+  .nav-menu{
+    flex:none; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:0;
+    position:fixed; inset:0 0 0 auto; width:min(78vw,320px); padding:5rem 2rem;
+    background:var(--paper-2); border-left:1px solid var(--line);
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1);
+    box-shadow:-20px 0 60px -30px rgba(33,26,16,.7);
+  }
+  .nav-menu.open{ transform:none; }
+  .nav-links{ flex-direction:column; align-items:stretch; gap:0; }
+  .nav-links a{ font-size:.95rem; padding:1.1rem 0; border-bottom:1px solid var(--line-soft); display:block; }
+  .menu-toggle{ display:block; }
+}
+
+/* =====================================================================
+   HERO — vintage concertaffiche / handbill
+   ===================================================================== */
+.hero{
+  min-height:100svh; display:flex; align-items:center;
+  padding:7.5rem clamp(1.2rem,4vw,2.6rem) 3rem;
+  overflow:hidden;
+}
+.playbill{
+  max-width:940px; margin:0 auto; width:100%; text-align:center;
+  position:relative; padding:clamp(1.8rem,4vw,3rem) clamp(1.2rem,4vw,3rem);
+  border:1px solid var(--line);
+  box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--line);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(171,122,41,0.08), transparent 60%);
+}
+.playbill .topline{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--ink-soft); margin-bottom:1.4rem;
+}
+.playbill .topline i{ color:var(--rust); font-style:normal; padding:0 .5rem; }
+
+.hero h1{
+  font-family:var(--display); text-transform:uppercase;
+  font-size:clamp(3.2rem,13.5vw,10.5rem); line-height:.84; letter-spacing:.005em;
+  color:var(--ink); position:relative;
+  text-shadow:2px 2px 0 rgba(33,26,16,.10);
+}
+.hero h1 .trio{
+  display:block; color:var(--rust);
+}
+.billing{
+  display:flex; align-items:center; justify-content:center; gap:1rem; flex-wrap:wrap;
+  margin:1.7rem auto 0; font-family:var(--mono);
+  font-size:clamp(.68rem,1.5vw,.82rem); letter-spacing:.26em; text-transform:uppercase;
+  color:var(--blue);
+}
+.billing i{ color:var(--rust); font-style:normal; }
+.hero .lede{
+  margin:1.5rem auto 0; max-width:44ch;
+  font-family:var(--serif); font-style:italic; font-weight:400;
+  color:var(--ink-soft); font-size:clamp(1.05rem,1.8vw,1.35rem);
+}
+.hero-cta{ margin-top:2.2rem; display:flex; gap:1.3rem; align-items:center; justify-content:center; flex-wrap:wrap; }
+.btn{
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase;
+  padding:1rem 2rem; border:1px solid var(--rust);
+  background:var(--rust); color:var(--paper);
+  border-radius:1px; transition:all .25s;
+}
+.btn:hover{ background:var(--rust-deep); border-color:var(--rust-deep); transform:translateY(-2px); }
+.btn-ghost{
+  font-family:var(--mono); font-size:.75rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-soft); border:0; padding:1rem .4rem; display:inline-flex; gap:.6rem; align-items:center;
+}
+.btn-ghost:hover{ color:var(--rust); }
+.btn-ghost span{ transition:transform .25s; }
+.btn-ghost:hover span{ transform:translateX(5px); }
+
+/* =====================================================================
+   OVER ONS
+   ===================================================================== */
+.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,5rem); align-items:start; }
+.about-copy p{ color:var(--ink); font-size:1.1rem; margin-bottom:1.3rem; max-width:46ch; }
+.about-copy .lead{ font-size:1.16rem; }
+.about-copy .lead::first-letter{
+  font-family:var(--display); font-size:4.6rem; line-height:.72;
+  float:left; padding:.04em .14em 0 0; color:var(--rust);
+}
+.about-copy em{ color:var(--dim); font-style:italic; }
+
+/* Bandfoto — duotone/sepia strip in een vintage lijst */
+.band-photo{
+  position:relative; margin-top:3.4rem; aspect-ratio:3/2; overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--line), 0 26px 60px -34px rgba(33,26,16,.9);
+}
+.band-photo img{
+  width:100%; height:100%; object-fit:cover; object-position:center 38%; display:block;
+  filter:grayscale(.55) sepia(.42) contrast(1.05) brightness(.98);
+  transition:transform 1s cubic-bezier(.2,.8,.2,1), filter .6s ease;
+}
+.band-photo:hover img{ transform:scale(1.04); filter:grayscale(.35) sepia(.3) contrast(1.06); }
+.band-photo::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg, rgba(236,225,200,.10) 0%, transparent 30%, rgba(33,26,16,.42) 100%);
+}
+.band-photo figcaption{
+  position:absolute; left:1.6rem; bottom:1.3rem; z-index:2;
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--paper);
+}
+.band-photo .frame-tag{
+  position:absolute; top:1.3rem; right:1.6rem; z-index:2;
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; color:rgba(236,225,200,.75);
+}
+@media(max-width:820px){ .about-grid{ grid-template-columns:1fr; } .band-photo{ aspect-ratio:4/3; } }
+
+/* =====================================================================
+   BEZETTING — als affiche-"cast"
+   ===================================================================== */
+.members{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line); }
+.member{
+  padding:2.6rem 1.8rem 2.4rem; border-bottom:1px solid var(--line); border-right:1px solid var(--line);
+  position:relative; overflow:hidden; transition:background .3s;
+}
+.member:first-child{ border-left:1px solid var(--line); }
+.member .idx{ font-family:var(--mono); font-size:.74rem; letter-spacing:.16em; color:var(--rust); }
+.member .watermark{
+  position:absolute; right:.4rem; bottom:-2.6rem; font-family:var(--display);
+  font-size:11rem; line-height:1; color:var(--ink); opacity:.06; pointer-events:none; transition:opacity .3s,color .3s;
+}
+.member h3{ font-family:var(--serif); font-size:2.15rem; font-weight:900; margin:1.5rem 0 .5rem; letter-spacing:-.01em; }
+.member .inst{ font-family:var(--mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--blue); }
+.member .city{ color:var(--dim); margin-top:.3rem; font-size:.95rem; }
+.member:hover{ background:rgba(165,60,31,.05); }
+.member:hover .watermark{ opacity:.1; color:var(--rust); }
+@media(max-width:820px){
+  .members{ grid-template-columns:1fr; }
+  .member{ border-right:1px solid var(--line); border-left:1px solid var(--line); }
+}
+
+/* =====================================================================
+   REPERTOIRE — als oud programma / tracklist
+   ===================================================================== */
+.rep-head{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:2.4rem; }
+.rep-note{ color:var(--ink-soft); max-width:42ch; font-size:1.04rem; font-family:var(--serif); font-style:italic; }
+.tracklist{ list-style:none; border-top:1px solid var(--line); }
+.track{
+  display:flex; align-items:baseline; gap:1rem; padding:1.05rem .4rem;
+  border-bottom:1px solid var(--line-soft); transition:padding-left .25s, background .25s;
+}
+.track:hover{ background:rgba(165,60,31,.05); padding-left:1.1rem; }
+.track .no{ font-family:var(--mono); font-size:.82rem; color:var(--rust); min-width:2.4rem; }
+.track .name{ font-family:var(--serif); font-size:clamp(1.2rem,2.4vw,1.65rem); font-weight:600; transition:color .2s; }
+.track:hover .name{ color:var(--rust); }
+.track .tag{ font-family:var(--mono); font-size:.58rem; letter-spacing:.14em; text-transform:uppercase; color:var(--paper); background:var(--blue); padding:.2em .55em; border-radius:1px; margin-left:.7rem; vertical-align:middle; }
+.track .dots{ flex:1; border-bottom:1px dotted var(--line); transform:translateY(-.35rem); min-width:1.5rem; }
+.track .by{ font-family:var(--mono); font-size:.84rem; color:var(--dim); white-space:nowrap; }
+.track .time{ font-family:var(--mono); font-size:.84rem; color:var(--dim); min-width:3rem; text-align:right; }
+@media(max-width:680px){ .track .by{ display:none; } }
+
+/* =====================================================================
+   MUZIEK
+   ===================================================================== */
+.music-note{ color:var(--ink-soft); max-width:50ch; margin-bottom:2.2rem; font-family:var(--serif); font-style:italic; font-size:1.08rem; }
+.embed{
+  aspect-ratio:16/9; border:1px solid var(--line); overflow:hidden;
+  background:var(--panel);
+  box-shadow:inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--line), 0 26px 60px -36px rgba(33,26,16,.9);
+}
+.embed iframe{ width:100%; height:100%; border:0; display:block; }
+.video-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.8rem; }
+.embed-item figcaption{ margin-top:.9rem; font-family:var(--mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); }
+.embed-item figcaption b{ color:var(--ink); font-weight:500; }
+@media(max-width:560px){ .video-grid{ gap:2.4rem; } }
+
+/* =====================================================================
+   AGENDA
+   ===================================================================== */
+.gigs{ list-style:none; border-top:1px solid var(--line); }
+.gig{
+  display:grid; grid-template-columns:auto 1fr auto; gap:1.6rem; align-items:center;
+  padding:1.7rem .4rem; border-bottom:1px solid var(--line); transition:background .25s;
+}
+.gig:hover{ background:rgba(165,60,31,.05); }
+.gig .date{ font-family:var(--display); font-size:clamp(1.6rem,4vw,2.4rem); color:var(--rust); min-width:5.5rem; line-height:1; }
+.gig .venue{ font-family:var(--serif); font-weight:600; font-size:1.2rem; color:var(--ink); }
+.gig .place{ font-family:var(--mono); font-size:.78rem; letter-spacing:.08em; color:var(--dim); margin-top:.2rem; }
+.gig .ticket{ font-family:var(--mono); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); }
+@media(max-width:560px){
+  .gig{ grid-template-columns:auto 1fr; }
+  .gig .ticket{ grid-column:2; }
+}
+
+/* =====================================================================
+   CONTACT
+   ===================================================================== */
+.contact{ text-align:center; }
+.contact .section-title{ margin-bottom:1.3rem; }
+.contact p{ color:var(--ink-soft); max-width:48ch; margin:0 auto 2.2rem; font-family:var(--serif); font-style:italic; font-size:1.1rem; }
+.contact .email{
+  font-family:var(--serif); font-weight:900; font-style:italic;
+  font-size:clamp(1.6rem,6vw,3.4rem); color:var(--ink);
+  display:inline-block; border-bottom:1px solid var(--line); padding-bottom:.1em; transition:color .2s,border-color .2s;
+}
+.contact .email:hover{ color:var(--rust); border-color:var(--rust); }
+.socials{ margin-top:2.3rem; display:flex; gap:1.6rem; justify-content:center; flex-wrap:wrap; }
+.socials a{ font-family:var(--mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); transition:color .2s; }
+.socials a:hover{ color:var(--rust); }
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+footer{
+  position:relative; z-index:2; text-align:center; padding:3rem 1.6rem;
+  border-top:1px solid var(--ink); font-family:var(--mono);
+  font-size:.72rem; letter-spacing:.1em; color:var(--ink-soft);
+}
+footer b{ color:var(--rust); font-weight:500; }
+
+/* =====================================================================
+   ANIMATIES (scroll reveal + hero load)
+   ===================================================================== */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.reveal.in{ opacity:1; transform:none; }
+.load{ opacity:0; transform:translateY(24px); animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes rise{ to{ opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce){
+  .reveal,.load{ opacity:1 !important; transform:none !important; animation:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATIE ===================== -->
+<header class="nav" id="nav">
+  <nav class="nav-menu" id="navmenu" aria-label="Hoofdmenu">
+    <ul class="nav-links nav-left">
+      <li><a href="#over">Over</a></li>
+      <li><a href="#bezetting">Bezetting</a></li>
+      <li><a href="#muziek">Muziek</a></li>
+    </ul>
+    <ul class="nav-links nav-right">
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="merch.html">Merch</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#top" class="brand">Lajos Tauber <b>Trio</b></a>
+  <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('navmenu').classList.toggle('open')">☰</button>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="playbill load" style="animation-delay:.05s">
+    <h1>
+      <span style="display:block">Lajos</span>
+      <span style="display:block">Tauber</span>
+      <span class="trio">Trio</span>
+    </h1>
+    <div class="hero-cta">
+      <a class="btn" href="#contact">Boek ons</a>
+      <a class="btn-ghost" href="#muziek">Beluister <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OVER ONS ===================== -->
+<section id="over">
+  <div class="wrap">
+    <p class="eyebrow reveal">No. 01 — Over de band</p>
+    <h2 class="section-title reveal" style="margin-bottom:2.2rem">Bio.</h2>
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p class="lead">
+          Het Lajos Tauber Trio blaast het vuur van de oude bluesmeesters weer aan.
+          Van de slepende groove van Muddy Waters tot het snijdende gitaarwerk van
+          Stevie Ray Vaughan en Gary Clark Jr.
+        </p>
+      </div>
+      <div class="about-copy reveal">
+        <p>
+          Van de classics tot minder bekende parels uit de blues. Of het nu een
+          sfeervolle avond in een café is, een festivalpodium of een privéfeest:
+          drie man, één groove, en een avond vol soul.
+        </p>
+      </div>
+    </div>
+    <figure class="band-photo reveal">
+      <img src="../assets/band-live.jpg" alt="Lajos Tauber Trio live op het podium" loading="lazy" />
+      <span class="frame-tag">◷ 35mm</span>
+      <figcaption>Lajos Tauber Trio — live</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== BEZETTING ===================== -->
+<section id="bezetting">
+  <div class="wrap">
+    <p class="eyebrow reveal">No. 02 — De bezetting</p>
+    <h2 class="section-title reveal" style="margin-bottom:2.6rem">Het trio</h2>
+    <div class="members reveal">
+      <div class="member">
+        <span class="idx">01 / Gitaar</span>
+        <h3>Lajos Tauber</h3>
+        <p class="inst">Gitaar &amp; zang</p>
+        <p class="city">Gent</p>
+        <span class="watermark">01</span>
+      </div>
+      <div class="member">
+        <span class="idx">02 / Bas</span>
+        <h3>Wolf d'Anvers</h3>
+        <p class="inst">Basgitaar &amp; backings</p>
+        <p class="city">Knokke</p>
+        <span class="watermark">02</span>
+      </div>
+      <div class="member">
+        <span class="idx">03 / Drums</span>
+        <h3>Louis Feys</h3>
+        <p class="inst">Drums</p>
+        <p class="city">Oostende</p>
+        <span class="watermark">03</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MUZIEK ===================== -->
+<section id="muziek">
+  <div class="wrap">
+    <p class="eyebrow reveal">Beluister — Live opnames</p>
+    <h2 class="section-title reveal" style="margin-bottom:1.3rem">Live</h2>
+    <p class="music-note reveal">Bekijk ons live in actie.</p>
+    <div class="video-grid reveal">
+      <figure class="embed-item">
+        <div class="embed">
+          <iframe src="https://www.youtube.com/embed/34ECS7P5aDo" title="Lajos Tauber Trio — When I Get Mine" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption><b>When I Get Mine</b> — Josh Smith</figcaption>
+      </figure>
+      <figure class="embed-item">
+        <div class="embed">
+          <iframe src="https://www.youtube.com/embed/UzXrr7F9tF4" title="Lajos Tauber Trio — Catfish Blues" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption><b>Catfish Blues</b> — Gary Clark Jr.</figcaption>
+      </figure>
+      <figure class="embed-item">
+        <div class="embed">
+          <iframe src="https://www.youtube.com/embed/ugxlP64Ksm0" title="Lajos Tauber Trio — Run Chicken Run" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption><b>Run Chicken Run</b> — Link Wray</figcaption>
+      </figure>
+      <figure class="embed-item">
+        <div class="embed">
+          <iframe src="https://www.youtube.com/embed/oR9c-zrxbro" title="Lajos Tauber Trio — Keep On Lovin' Me Baby" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <figcaption><b>Keep On Lovin' Me Baby</b> — The Paladins</figcaption>
+      </figure>
+      <!-- Nog een video toevoegen? Kopieer een <figure class="embed-item">…</figure> blok en gebruik het youtube.com/embed/VIDEO-ID formaat (dus NIET youtu.be/...). -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AGENDA ===================== -->
+<section id="agenda">
+  <div class="wrap">
+    <p class="eyebrow reveal">Tournee — Live</p>
+    <h2 class="section-title reveal" style="margin-bottom:2.4rem">Agenda</h2>
+    <ul class="gigs reveal">
+      <li class="gig">
+        <span class="date">21.11</span>
+        <div><div class="venue">Tracks&Tr@vellers</div><div class="place">Knokke · 20:00</div></div>
+        <span class="ticket">Gratis entree</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="justify-content:center">Boekingen</p>
+    <h2 class="section-title reveal">Laten we spelen.</h2>
+    <p class="reveal">Interesse om ons te boeken? Stuur een bericht, we komen graag langs.</p>
+    <a class="email reveal" href="mailto:info@lajostaubertrio.be">info@lajostaubertrio.be</a>
+    <div class="socials reveal">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">YouTube</a>
+      <a href="#">Spotify</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  © <span id="year"></span> Lajos Tauber Trio — <b>Blues uit België</b>
+</footer>
+
+<script>
+  // Jaartal
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Nav-achtergrond bij scrollen
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+  // Mobiel menu sluiten na klik
+  document.querySelectorAll('#navmenu a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('navmenu').classList.remove('open')));
+
+  // Scroll-reveal
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
