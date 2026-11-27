@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Lajos Tauber Trio — Blues uit België</title>
-<meta name="description" content="Lajos Tauber Trio — rauwe, soulvolle blues uit België. Live voor jouw café, festival of evenement." />
+<title data-i18n="meta.title">Lajos Tauber Trio — Blues from Belgium</title>
+<meta name="description" content="Lajos Tauber Trio — blues trio from Belgium. Live at your bar, festival or event." data-i18n-attr="content:meta.desc" />
 
 <!-- Lettertypes: Anton (poster-condensed caps), Fraunces (sierlijke vintage serif),
      Hanken Grotesk (leestekst), Spline Sans Mono (handbill-labels) -->
@@ -131,7 +131,7 @@ header.nav.scrolled{
 }
 .nav-links a:hover::after{ width:100%; }
 .menu-toggle{ display:none; background:none; border:0; color:var(--ink); font-size:1.5rem; cursor:pointer; z-index:101; }
-@media(max-width:820px){
+@media(max-width:1080px){
   header.nav{ justify-content:space-between; }
   .brand{ position:static; transform:none; font-size:1.2rem; }
   .nav-menu{
@@ -357,22 +357,46 @@ footer b{ color:var(--rust); font-weight:500; }
 @media(prefers-reduced-motion:reduce){
   .reveal,.load{ opacity:1 !important; transform:none !important; animation:none !important; }
 }
+
+/* =====================================================================
+   TAALKEUZE (EN standaard · NL · FR)
+   ===================================================================== */
+.lang-switch{ display:flex; align-items:center; gap:.1rem; margin-left:-.6rem; }
+.lang-switch button{
+  background:none; border:0; cursor:pointer; padding:.35rem .4rem; line-height:1;
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.12em; color:var(--dim); transition:color .2s;
+}
+.lang-switch button:hover{ color:var(--rust); }
+.lang-switch button[aria-pressed="true"]{
+  color:var(--ink); text-decoration:underline; text-decoration-color:var(--rust);
+  text-decoration-thickness:1px; text-underline-offset:5px;
+}
+.lang-switch .sep{ color:var(--dim); opacity:.5; font-size:.6rem; }
+@media(max-width:1080px){
+  .lang-switch{ margin:1.8rem 0 0; gap:.5rem; }
+  .lang-switch button{ font-size:.9rem; }
+}
 </style>
 </head>
 <body>
 
 <!-- ===================== NAVIGATIE ===================== -->
 <header class="nav" id="nav">
-  <nav class="nav-menu" id="navmenu" aria-label="Hoofdmenu">
+  <nav class="nav-menu" id="navmenu" aria-label="Main menu" data-i18n-attr="aria-label:nav.aria">
     <ul class="nav-links nav-left">
-      <li><a href="#over">Over</a></li>
-      <li><a href="#bezetting">Bezetting</a></li>
-      <li><a href="#muziek">Muziek</a></li>
+      <li><a href="#over" data-i18n="nav.about">About</a></li>
+      <li><a href="#bezetting" data-i18n="nav.lineup">Line-up</a></li>
+      <li><a href="#muziek" data-i18n="nav.music">Music</a></li>
     </ul>
     <ul class="nav-links nav-right">
-      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#agenda" data-i18n="nav.gigs">Gigs</a></li>
       <li><a href="merch.html">Merch</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      <li class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button><span class="sep">·</span>
+        <button type="button" data-lang="nl" aria-pressed="false">NL</button><span class="sep">·</span>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </li>
     </ul>
   </nav>
   <a href="#top" class="brand">Lajos Tauber <b>Trio</b></a>
@@ -388,8 +412,8 @@ footer b{ color:var(--rust); font-weight:500; }
       <span class="trio">Trio</span>
     </h1>
     <div class="hero-cta">
-      <a class="btn" href="#contact">Boek ons</a>
-      <a class="btn-ghost" href="#muziek">Beluister <span>→</span></a>
+      <a class="btn" href="#contact" data-i18n="hero.book">Book us</a>
+      <a class="btn-ghost" href="#muziek" data-i18n="hero.listen">Listen <span>→</span></a>
     </div>
   </div>
 </section>
@@ -397,30 +421,22 @@ footer b{ color:var(--rust); font-weight:500; }
 <!-- ===================== OVER ONS ===================== -->
 <section id="over">
   <div class="wrap">
-    <p class="eyebrow reveal">No. 01 — Over de band</p>
+    <p class="eyebrow reveal" data-i18n="about.eyebrow">No. 01 — About the band</p>
     <h2 class="section-title reveal" style="margin-bottom:2.2rem">Bio.</h2>
     <div class="about-grid">
       <div class="about-copy reveal">
-        <p class="lead">
-          Een gitarist uit Gent, een bassist uit Knokke en een drummer uit Oostende.
-          Samen spelen we blues, van Muddy Waters tot Gary Clark Jr.
-        </p>
+        <p class="lead" data-i18n="about.lead">This band exists because a drummer was too busy.</p>
       </div>
       <div class="about-copy reveal">
-        <p>
-          Het begon tijdens corona. Lajos werd gevraagd voor een optreden en zocht er
-          een bassist bij: dat werd Wolf. De drummer van toen had een te volle agenda,
-          dus vroeg Lajos Louis om in te vallen. Louis is nooit meer weggegaan.
-        </p>
-        <p>
-          Op de setlist staan de nummers die we zelf het liefst horen, van Stevie Ray
-          Vaughan tot Josh Smith. Lajos zingt, de rest volgt. Geen backing tracks: we
-          zetten op, stemmen en spelen. In een café, op een festival of op je feest.
-        </p>
+        <p data-i18n="about.p1">During Covid, Lajos was asked to play a gig. He still needed a bass player,
+          so he called Wolf. The drummer at the time couldn't make it, so Louis filled in, just that once.
+          He's still here.</p>
+        <p data-i18n="about.p2">On the setlist: Muddy Waters, Stevie Ray Vaughan, Gary Clark Jr., Josh Smith.
+          Lajos sings, the rest of us follow.</p>
       </div>
     </div>
     <figure class="band-photo reveal">
-      <img src="../assets/band-live.jpg" alt="Lajos Tauber Trio live op het podium" loading="lazy" />
+      <img src="../assets/band-live.jpg" alt="Lajos Tauber Trio live on stage" data-i18n-attr="alt:about.alt" loading="lazy" />
       <span class="frame-tag">◷ 35mm</span>
       <figcaption>Lajos Tauber Trio — live</figcaption>
     </figure>
@@ -430,28 +446,28 @@ footer b{ color:var(--rust); font-weight:500; }
 <!-- ===================== BEZETTING ===================== -->
 <section id="bezetting">
   <div class="wrap">
-    <p class="eyebrow reveal">No. 02 — De bezetting</p>
-    <h2 class="section-title reveal" style="margin-bottom:2.6rem">Het trio</h2>
+    <p class="eyebrow reveal" data-i18n="lineup.eyebrow">No. 02 — The line-up</p>
+    <h2 class="section-title reveal" style="margin-bottom:2.6rem" data-i18n="lineup.title">The trio</h2>
     <div class="members reveal">
       <div class="member">
-        <span class="idx">01 / Gitaar</span>
+        <span class="idx" data-i18n="m1.idx">01 / Guitar</span>
         <h3>Lajos Tauber</h3>
-        <p class="inst">Gitaar &amp; zang</p>
-        <p class="city">Gent</p>
+        <p class="inst" data-i18n="m1.inst">Guitar &amp; vocals</p>
+        <p class="city" data-i18n="m1.city">Ghent</p>
         <span class="watermark">01</span>
       </div>
       <div class="member">
-        <span class="idx">02 / Bas</span>
+        <span class="idx" data-i18n="m2.idx">02 / Bass</span>
         <h3>Wolf d'Anvers</h3>
-        <p class="inst">Basgitaar &amp; backings</p>
+        <p class="inst" data-i18n="m2.inst">Bass &amp; backing vocals</p>
         <p class="city">Knokke</p>
         <span class="watermark">02</span>
       </div>
       <div class="member">
-        <span class="idx">03 / Drums</span>
+        <span class="idx" data-i18n="m3.idx">03 / Drums</span>
         <h3>Louis Feys</h3>
-        <p class="inst">Drums</p>
-        <p class="city">Oostende</p>
+        <p class="inst" data-i18n="m3.inst">Drums</p>
+        <p class="city" data-i18n="m3.city">Ostend</p>
         <span class="watermark">03</span>
       </div>
     </div>
@@ -461,9 +477,9 @@ footer b{ color:var(--rust); font-weight:500; }
 <!-- ===================== MUZIEK ===================== -->
 <section id="muziek">
   <div class="wrap">
-    <p class="eyebrow reveal">Beluister — Live opnames</p>
+    <p class="eyebrow reveal" data-i18n="music.eyebrow">Listen — Live recordings</p>
     <h2 class="section-title reveal" style="margin-bottom:1.3rem">Live</h2>
-    <p class="music-note reveal">Bekijk ons live in actie.</p>
+    <p class="music-note reveal" data-i18n="music.note">Watch us live.</p>
     <div class="video-grid reveal">
       <figure class="embed-item">
         <div class="embed">
@@ -497,13 +513,13 @@ footer b{ color:var(--rust); font-weight:500; }
 <!-- ===================== AGENDA ===================== -->
 <section id="agenda">
   <div class="wrap">
-    <p class="eyebrow reveal">Tournee — Live</p>
-    <h2 class="section-title reveal" style="margin-bottom:2.4rem">Agenda</h2>
+    <p class="eyebrow reveal" data-i18n="gigs.eyebrow">On the road — Live</p>
+    <h2 class="section-title reveal" style="margin-bottom:2.4rem" data-i18n="gigs.title">Gigs</h2>
     <ul class="gigs reveal">
       <li class="gig">
         <span class="date">21.11</span>
         <div><div class="venue">Tracks&Tr@vellers</div><div class="place">Knokke · 20:00</div></div>
-        <span class="ticket">Gratis entree</span>
+        <span class="ticket" data-i18n="gigs.free">Free entry</span>
       </li>
     </ul>
   </div>
@@ -512,9 +528,9 @@ footer b{ color:var(--rust); font-weight:500; }
 <!-- ===================== CONTACT ===================== -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <p class="eyebrow reveal" style="justify-content:center">Boekingen</p>
-    <h2 class="section-title reveal">Laten we spelen.</h2>
-    <p class="reveal">Interesse om ons te boeken? Stuur een bericht, we komen graag langs.</p>
+    <p class="eyebrow reveal" style="justify-content:center" data-i18n="contact.eyebrow">Bookings</p>
+    <h2 class="section-title reveal" data-i18n="contact.title">Let's play.</h2>
+    <p class="reveal" data-i18n="contact.text">Want to book us? Send us a message and we'll gladly come and play.</p>
     <a class="email reveal" href="mailto:info@lajostaubertrio.be">info@lajostaubertrio.be</a>
     <div class="socials reveal">
       <a href="#">Instagram</a>
@@ -527,7 +543,7 @@ footer b{ color:var(--rust); font-weight:500; }
 
 <!-- ===================== FOOTER ===================== -->
 <footer>
-  © <span id="year"></span> Lajos Tauber Trio — <b>Blues uit België</b>
+  © <span id="year"></span> Lajos Tauber Trio — <b data-i18n="footer.tag">Blues from Belgium</b>
 </footer>
 
 <script>
@@ -553,6 +569,108 @@ footer b{ color:var(--rust); font-weight:500; }
   } else {
     els.forEach(el => el.classList.add('in'));
   }
+</script>
+
+<script>
+/* ===== Taalkeuze: Engels staat in de HTML (standaard); NL/FR komen uit T. =====
+   Keuze wordt onthouden (localStorage) en kan via de link: ?lang=nl of ?lang=fr */
+(function(){
+  const T = {
+  "nl": {
+    "nav.aria": "Hoofdmenu",
+    "nav.about": "Over",
+    "nav.lineup": "Bezetting",
+    "nav.music": "Muziek",
+    "nav.gigs": "Agenda",
+    "nav.contact": "Contact",
+    "footer.tag": "Blues uit België",
+    "meta.title": "Lajos Tauber Trio — Blues uit België",
+    "meta.desc": "Lajos Tauber Trio — bluestrio uit België. Live in je café, op je festival of evenement.",
+    "hero.book": "Boek ons",
+    "hero.listen": "Beluister <span>→</span>",
+    "about.eyebrow": "No. 01 — Over de band",
+    "about.lead": "Deze band bestaat omdat een drummer het te druk had.",
+    "about.p1": "Tijdens corona werd Lajos gevraagd voor een optreden. Hij had nog een bassist nodig en belde Wolf. De drummer van toen kon niet, dus kwam Louis invallen, voor één keer. Hij speelt nog altijd mee.",
+    "about.p2": "Op de setlist: Muddy Waters, Stevie Ray Vaughan, Gary Clark Jr., Josh Smith. Lajos zingt, de rest volgt.",
+    "about.alt": "Lajos Tauber Trio live op het podium",
+    "lineup.eyebrow": "No. 02 — De bezetting",
+    "lineup.title": "Het trio",
+    "m1.idx": "01 / Gitaar",
+    "m1.inst": "Gitaar &amp; zang",
+    "m1.city": "Gent",
+    "m2.idx": "02 / Bas",
+    "m2.inst": "Basgitaar &amp; backings",
+    "m3.idx": "03 / Drums",
+    "m3.inst": "Drums",
+    "m3.city": "Oostende",
+    "music.eyebrow": "Beluister — Live opnames",
+    "music.note": "Bekijk ons live in actie.",
+    "gigs.eyebrow": "Tournee — Live",
+    "gigs.title": "Agenda",
+    "gigs.free": "Gratis entree",
+    "contact.eyebrow": "Boekingen",
+    "contact.title": "Laten we spelen.",
+    "contact.text": "Interesse om ons te boeken? Stuur een bericht, we komen graag langs."
+  },
+  "fr": {
+    "nav.aria": "Menu principal",
+    "nav.about": "À propos",
+    "nav.lineup": "Formation",
+    "nav.music": "Musique",
+    "nav.gigs": "Concerts",
+    "nav.contact": "Contact",
+    "footer.tag": "Blues de Belgique",
+    "meta.title": "Lajos Tauber Trio — Blues de Belgique",
+    "meta.desc": "Lajos Tauber Trio — trio de blues belge. En live dans votre café, festival ou événement.",
+    "hero.book": "Réservez-nous",
+    "hero.listen": "Écouter <span>→</span>",
+    "about.eyebrow": "No. 01 — Le groupe",
+    "about.lead": "Ce groupe existe parce qu'un batteur était trop occupé.",
+    "about.p1": "Pendant le Covid, on a proposé un concert à Lajos. Il lui manquait encore un bassiste&nbsp;: il a appelé Wolf. Le batteur de l'époque n'était pas libre, alors Louis l'a remplacé, juste pour une fois. Il est toujours là.",
+    "about.p2": "Au programme&nbsp;: Muddy Waters, Stevie Ray Vaughan, Gary Clark Jr., Josh Smith. Lajos chante, les autres suivent.",
+    "about.alt": "Lajos Tauber Trio en concert sur scène",
+    "lineup.eyebrow": "No. 02 — La formation",
+    "lineup.title": "Le trio",
+    "m1.idx": "01 / Guitare",
+    "m1.inst": "Guitare &amp; chant",
+    "m1.city": "Gand",
+    "m2.idx": "02 / Basse",
+    "m2.inst": "Basse &amp; chœurs",
+    "m3.idx": "03 / Batterie",
+    "m3.inst": "Batterie",
+    "m3.city": "Ostende",
+    "music.eyebrow": "Écouter — Enregistrements live",
+    "music.note": "Regardez-nous en live.",
+    "gigs.eyebrow": "En tournée — Live",
+    "gigs.title": "Concerts",
+    "gigs.free": "Entrée gratuite",
+    "contact.eyebrow": "Réservations",
+    "contact.title": "On joue&nbsp;?",
+    "contact.text": "Envie de nous faire jouer&nbsp;? Envoyez-nous un message, on viendra avec plaisir."
+  }
+};
+  const KEY = 'ltt-lang', LANGS = ['en','nl','fr'];
+  const en = {};
+  const textEls = document.querySelectorAll('[data-i18n]');
+  const attrEls = document.querySelectorAll('[data-i18n-attr]');
+  const pairs = el => el.dataset.i18nAttr.split(';').map(p => p.split(':'));
+  textEls.forEach(el => { en[el.dataset.i18n] = el.innerHTML; });
+  attrEls.forEach(el => pairs(el).forEach(([a,k]) => { en[k] = el.getAttribute(a); }));
+  function apply(lang){
+    const d = lang === 'en' ? en : Object.assign({}, en, T[lang]);
+    textEls.forEach(el => { el.innerHTML = d[el.dataset.i18n]; });
+    attrEls.forEach(el => pairs(el).forEach(([a,k]) => el.setAttribute(a, d[k])));
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-switch button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem(KEY, lang); } catch(e) {}
+  }
+  let saved = null; try { saved = localStorage.getItem(KEY); } catch(e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  apply(LANGS.includes(q) ? q : (LANGS.includes(saved) ? saved : 'en'));
+  document.querySelectorAll('.lang-switch button').forEach(b =>
+    b.addEventListener('click', () => apply(b.dataset.lang)));
+})();
 </script>
 
 </body>
