@@ -61,31 +61,37 @@ const VIDEOS = [
 const STAGES = ['BluesBell','Dust! My Blues — Breskens','Boogietown'];
 const L = {
   en:{ kicker:'Press kit<br>Blues from Belgium', bioH:'Bio', bio:[
-        'The Lajos Tauber Trio plays blues in the classic trio format: guitar, bass and drums, nothing more.',
-        'The band draws its inspiration from the Chicago blues of Muddy Waters and the Texas blues of Stevie Ray Vaughan, and is just as happy playing modern names like Gary Clark Jr. and Josh Smith.',
-        'Guitarist and singer Lajos Tauber fronts the band, with Wolf d’Anvers on bass and Louis Feys on drums. The trio feels most at home on a stage.'],
+        'Rooted in traditional blues, Lajos Tauber Trio combines classic blues influences with the drive of blues rock and rock ’n’ roll.',
+        'Inspired by artists ranging from Muddy Waters and Stevie Ray Vaughan to Gary Clark Jr. and Josh Smith, the music blends traditional blues with a more contemporary blues rock sound.',
+        'Featuring Lajos Tauber on guitar and vocals, Wolf d’Anvers on bass and Louïs Feys on drums, Lajos Tauber Trio came together shortly after the lockdown. What started as a one-off gig soon grew into a regular live project, with the band becoming a familiar presence at the electric blues jams at Ghent’s Missy Sippy.',
+        'After several nights as the regular opening act, the trio made its way onto the festival circuit, including a memorable appearance closing the Missy Sippy Stage at Boogietown.',
+        'From classic blues and swinging grooves to harder-edged blues rock.'],
        lineupH:'Line-up', m:['Guitar &amp; vocals','Bass &amp; backing vocals','Drums'],
        techH:'Technical', tech:[['Power','4 sockets per member (12 in total)'],['PA','Own PA available for an extra fee'],['Vocals','2 vocal mics'],['Stage','A small stage will do: three musicians']],
        stagesH:'On stage at, among others', videosH:'Watch live', bookH:'Bookings', web:'Website',
        foot:'Photos &amp; press kit: ' },
   nl:{ kicker:'Perskit<br>Blues uit België', bioH:'Bio', bio:[
-        'Het Lajos Tauber Trio speelt blues in de klassieke trio-bezetting: gitaar, bas en drums, en niets meer.',
-        'De band haalt zijn inspiratie bij de Chicago-blues van Muddy Waters en de Texas-blues van Stevie Ray Vaughan, en speelt net zo graag hedendaagse namen als Gary Clark Jr. en Josh Smith.',
-        'Gitarist en zanger Lajos Tauber staat vooraan, met Wolf d’Anvers op bas en Louis Feys op drums. Op een podium voelt het trio zich het best thuis.'],
+        'Lajos Tauber Trio is geworteld in de traditionele blues en combineert klassieke bluesinvloeden met de drive van bluesrock en rock-’n-roll.',
+        'Geïnspireerd door artiesten van Muddy Waters en Stevie Ray Vaughan tot Gary Clark Jr. en Josh Smith, mengt de muziek traditionele blues met een hedendaagsere bluesrocksound.',
+        'Met Lajos Tauber op gitaar en zang, Wolf d’Anvers op bas en Louïs Feys op drums kwam Lajos Tauber Trio kort na de lockdown samen. Wat begon als een eenmalig optreden, groeide al snel uit tot een vast liveproject, en de band werd een vertrouwd gezicht op de elektrische bluesjams in Missy Sippy in Gent.',
+        'Na verschillende avonden als vaste openingsact vond het trio zijn weg naar het festivalcircuit, met onder meer een gedenkwaardig optreden als afsluiter van de Missy Sippy Stage op Boogietown.',
+        'Van klassieke blues en swingende grooves tot ruigere bluesrock.'],
        lineupH:'Bezetting', m:['Gitaar &amp; zang','Basgitaar &amp; backings','Drums'],
        techH:'Techniek', tech:[['Stroom','4 stopcontacten per bandlid (12 in totaal)'],['PA','Eigen PA mogelijk tegen meerprijs'],['Zang','2 zangmicro’s'],['Podium','Een klein podium volstaat: drie muzikanten']],
        stagesH:'Speelde onder meer op', videosH:'Live bekijken', bookH:'Boekingen', web:'Website',
        foot:'Foto’s &amp; perskit: ' },
   fr:{ kicker:'Dossier de presse<br>Blues de Belgique', bioH:'Bio', bio:[
-        'Le Lajos Tauber Trio joue le blues dans la formule classique du trio : guitare, basse et batterie, rien de plus.',
-        'Le groupe puise son inspiration dans le blues de Chicago de Muddy Waters et le blues texan de Stevie Ray Vaughan, et joue tout aussi volontiers des artistes actuels comme Gary Clark Jr. et Josh Smith.',
-        'Le guitariste et chanteur Lajos Tauber mène le groupe, avec Wolf d’Anvers à la basse et Louis Feys à la batterie. C’est sur scène que le trio se sent le plus chez lui.'],
+        'Ancré dans le blues traditionnel, Lajos Tauber Trio associe les influences du blues classique à l’énergie du blues rock et du rock ’n’ roll.',
+        'Inspirée par des artistes allant de Muddy Waters et Stevie Ray Vaughan à Gary Clark Jr. et Josh Smith, sa musique mêle le blues traditionnel à un son blues rock plus contemporain.',
+        'Avec Lajos Tauber à la guitare et au chant, Wolf d’Anvers à la basse et Louïs Feys à la batterie, Lajos Tauber Trio s’est formé peu après le confinement. Ce qui ne devait être qu’un concert unique est vite devenu un projet scénique régulier, et le groupe est devenu un habitué des jams de blues électrique du Missy Sippy à Gand.',
+        'Après plusieurs soirées comme première partie attitrée, le trio a pris le chemin des festivals, avec notamment un concert mémorable en clôture de la Missy Sippy Stage à Boogietown.',
+        'Du blues classique et des grooves swing jusqu’à un blues rock plus musclé.'],
        lineupH:'Formation', m:['Guitare &amp; chant','Basse &amp; chœurs','Batterie'],
        techH:'Technique', tech:[['Électricité','4 prises par musicien (12 au total)'],['Sono','Sono propre possible moyennant supplément'],['Chant','2 micros chant'],['Scène','Une petite scène suffit : trois musiciens']],
        stagesH:'Sur scène entre autres à', videosH:'Voir en live', bookH:'Réservations', web:'Site web',
        foot:'Photos &amp; dossier de presse : ' },
 };
-const names = ['Lajos Tauber','Wolf d’Anvers','Louis Feys'];
+const names = ['Lajos Tauber','Wolf d’Anvers','Louïs Feys'];
 const MEMBERS = [['05-lajos-tauber-portrait.jpg','50% 30%'],['06-wolf-danvers.jpg','45% 40%'],['08-louis-feys.jpg','40% 35%']];
 document.getElementById('pages').innerHTML = ['en','nl','fr'].map(lang => { const t = L[lang]; return `
 <section class="page" lang="${lang}">

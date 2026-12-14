@@ -227,13 +227,17 @@ header.nav.scrolled{
 /* =====================================================================
    OVER ONS
    ===================================================================== */
-.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,5rem); align-items:start; }
-.about-copy p{ color:var(--ink); font-size:1.1rem; margin-bottom:1.3rem; max-width:46ch; }
-.about-copy .lead{ font-size:1.16rem; }
-.about-copy .lead::first-letter{
-  font-family:var(--display); font-size:4.6rem; line-height:.72;
-  float:left; padding:.04em .14em 0 0; color:var(--rust);
+.about-copy p{ color:var(--ink); font-size:1.1rem; margin-bottom:1.3rem; }
+.about-copy .lead{
+  font-family:var(--serif); font-weight:600; font-size:clamp(1.45rem,2.5vw,2rem);
+  line-height:1.3; max-width:34ch; margin-bottom:2.4rem;
 }
+.about-copy .lead::first-letter{
+  font-family:var(--display); font-weight:400; font-size:3.4em; line-height:.8;
+  float:left; padding:.06em .12em 0 0; color:var(--rust);
+}
+.about-cols{ columns:2; column-gap:clamp(2rem,5vw,5rem); }
+.about-cols p{ orphans:2; widows:2; }
 .about-copy em{ color:var(--dim); font-style:italic; }
 
 /* Bandfoto — duotone/sepia strip in een vintage lijst */
@@ -260,7 +264,7 @@ header.nav.scrolled{
   position:absolute; top:1.3rem; right:1.6rem; z-index:2;
   font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; color:rgba(236,225,200,.75);
 }
-@media(max-width:820px){ .about-grid{ grid-template-columns:1fr; } .band-photo{ aspect-ratio:4/3; } }
+@media(max-width:820px){ .about-cols{ columns:1; } .band-photo{ aspect-ratio:4/3; } }
 
 /* =====================================================================
    BEZETTING — als affiche-"cast"
@@ -446,17 +450,13 @@ footer b{ color:var(--rust); font-weight:500; }
   <div class="wrap">
     <p class="eyebrow reveal" data-i18n="about.eyebrow">No. 01 — About the band</p>
     <h2 class="section-title reveal" style="margin-bottom:2.2rem">Bio.</h2>
-    <div class="about-grid">
-      <div class="about-copy reveal">
-        <p class="lead" data-i18n="about.lead">The Lajos Tauber Trio plays blues in the classic trio format:
-          guitar, bass and drums, nothing more.</p>
-      </div>
-      <div class="about-copy reveal">
-        <p data-i18n="about.p1">The band draws its inspiration from the Chicago blues of Muddy Waters and
-          the Texas blues of Stevie Ray Vaughan, and is just as happy playing modern names like
-          Gary Clark Jr. and Josh Smith.</p>
-        <p data-i18n="about.p2">Guitarist and singer Lajos Tauber fronts the band, with Wolf d'Anvers on bass
-          and Louis Feys on drums. The trio feels most at home on a stage.</p>
+    <div class="about-copy">
+      <p class="lead reveal" data-i18n="about.lead">Rooted in traditional blues, Lajos Tauber Trio combines classic blues influences with the drive of blues rock and rock ’n’ roll.</p>
+      <div class="about-cols reveal">
+        <p data-i18n="about.p1">Inspired by artists ranging from Muddy Waters and Stevie Ray Vaughan to Gary Clark Jr. and Josh Smith, the music blends traditional blues with a more contemporary blues rock sound.</p>
+        <p data-i18n="about.p2">Featuring Lajos Tauber on guitar and vocals, Wolf d’Anvers on bass and Louïs Feys on drums, Lajos Tauber Trio came together shortly after the lockdown. What started as a one-off gig soon grew into a regular live project, with the band becoming a familiar presence at the electric blues jams at Ghent’s Missy Sippy.</p>
+        <p data-i18n="about.p3">After several nights as the regular opening act, the trio made its way onto the festival circuit, including a memorable appearance closing the Missy Sippy Stage at Boogietown.</p>
+        <p data-i18n="about.p4">From classic blues and swinging grooves to harder-edged blues rock.</p>
       </div>
     </div>
     <figure class="band-photo reveal">
@@ -484,7 +484,7 @@ footer b{ color:var(--rust); font-weight:500; }
         <p class="city">Knokke</p>
       </div>
       <div class="member">
-        <h3>Louis Feys</h3>
+        <h3>Louïs Feys</h3>
         <p class="inst" data-i18n="m3.inst">Drums</p>
         <p class="city" data-i18n="m3.city">Ostend</p>
       </div>
@@ -627,9 +627,11 @@ footer b{ color:var(--rust); font-weight:500; }
     "hero.book": "Boek ons",
     "hero.listen": "Beluister <span>→</span>",
     "about.eyebrow": "No. 01 — Over de band",
-    "about.lead": "Het Lajos Tauber Trio speelt blues in de klassieke trio-bezetting: gitaar, bas en drums, en niets meer.",
-    "about.p1": "De band haalt zijn inspiratie bij de Chicago-blues van Muddy Waters en de Texas-blues van Stevie Ray Vaughan, en speelt net zo graag hedendaagse namen als Gary Clark Jr. en Josh Smith.",
-    "about.p2": "Gitarist en zanger Lajos Tauber staat vooraan, met Wolf d'Anvers op bas en Louis Feys op drums. Op een podium voelt het trio zich het best thuis.",
+    "about.lead": "Lajos Tauber Trio is geworteld in de traditionele blues en combineert klassieke bluesinvloeden met de drive van bluesrock en rock-’n-roll.",
+    "about.p1": "Geïnspireerd door artiesten van Muddy Waters en Stevie Ray Vaughan tot Gary Clark Jr. en Josh Smith, mengt de muziek traditionele blues met een hedendaagsere bluesrocksound.",
+    "about.p2": "Met Lajos Tauber op gitaar en zang, Wolf d’Anvers op bas en Louïs Feys op drums kwam Lajos Tauber Trio kort na de lockdown samen. Wat begon als een eenmalig optreden, groeide al snel uit tot een vast liveproject, en de band werd een vertrouwd gezicht op de elektrische bluesjams in Missy Sippy in Gent.",
+    "about.p3": "Na verschillende avonden als vaste openingsact vond het trio zijn weg naar het festivalcircuit, met onder meer een gedenkwaardig optreden als afsluiter van de Missy Sippy Stage op Boogietown.",
+    "about.p4": "Van klassieke blues en swingende grooves tot ruigere bluesrock.",
     "about.alt": "Lajos Tauber Trio live op het podium",
     "lineup.eyebrow": "No. 02 — De bezetting",
     "lineup.title": "Het trio",
@@ -663,9 +665,11 @@ footer b{ color:var(--rust); font-weight:500; }
     "hero.book": "Réservez-nous",
     "hero.listen": "Écouter <span>→</span>",
     "about.eyebrow": "No. 01 — Le groupe",
-    "about.lead": "Le Lajos Tauber Trio joue le blues dans la formule classique du trio&nbsp;: guitare, basse et batterie, rien de plus.",
-    "about.p1": "Le groupe puise son inspiration dans le blues de Chicago de Muddy Waters et le blues texan de Stevie Ray Vaughan, et joue tout aussi volontiers des artistes actuels comme Gary Clark Jr. et Josh Smith.",
-    "about.p2": "Le guitariste et chanteur Lajos Tauber mène le groupe, avec Wolf d'Anvers à la basse et Louis Feys à la batterie. C'est sur scène que le trio se sent le plus chez lui.",
+    "about.lead": "Ancré dans le blues traditionnel, Lajos Tauber Trio associe les influences du blues classique à l’énergie du blues rock et du rock ’n’ roll.",
+    "about.p1": "Inspirée par des artistes allant de Muddy Waters et Stevie Ray Vaughan à Gary Clark Jr. et Josh Smith, sa musique mêle le blues traditionnel à un son blues rock plus contemporain.",
+    "about.p2": "Avec Lajos Tauber à la guitare et au chant, Wolf d’Anvers à la basse et Louïs Feys à la batterie, Lajos Tauber Trio s’est formé peu après le confinement. Ce qui ne devait être qu’un concert unique est vite devenu un projet scénique régulier, et le groupe est devenu un habitué des jams de blues électrique du Missy Sippy à Gand.",
+    "about.p3": "Après plusieurs soirées comme première partie attitrée, le trio a pris le chemin des festivals, avec notamment un concert mémorable en clôture de la Missy Sippy Stage à Boogietown.",
+    "about.p4": "Du blues classique et des grooves swing jusqu’à un blues rock plus musclé.",
     "about.alt": "Lajos Tauber Trio en concert sur scène",
     "lineup.eyebrow": "No. 02 — La formation",
     "lineup.title": "Le trio",
